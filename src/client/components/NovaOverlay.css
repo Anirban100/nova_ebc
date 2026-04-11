@@ -1,0 +1,102 @@
+.nova-overlay__face-canvas-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  min-height: 420px;
+  pointer-events: none;
+}
+
+.nova-avatar-ambient {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: -18px;
+  margin-bottom: 8px;
+  pointer-events: none;
+}
+
+.nova-avatar-orbit-ring {
+  position: relative;
+  width: 140px;
+  height: 36px;
+  border: 1px solid rgba(0,229,255,0.25);
+  border-radius: 50%;
+  transform-style: preserve-3d;
+  margin-bottom: -10px;
+  box-sizing: border-box;
+  pointer-events: none;
+}
+.nova-avatar-orbit-dot {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--cyan, #00e5ff);
+  box-shadow: 0 0 8px 2px var(--cyan, #00e5ff);
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+}
+
+.nova-avatar-glow {
+  width: 120px;
+  height: 20px;
+  background: rgba(0,229,255,0.1);
+  border-radius: 50%;
+  filter: blur(8px);
+  margin-top: -6px;
+  margin-bottom: 2px;
+  pointer-events: none;
+  transition: opacity 0.2s;
+}
+
+#voiceBars.nova-avatar-voicebars {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-end;
+  justify-content: center;
+  width: 54px;
+  height: 34px;
+  margin: 0 auto 2px auto;
+  pointer-events: none;
+}
+.nova-avatar-voicebar {
+  width: 3px;
+  border-radius: 2px;
+  background: var(--cyan, #00e5ff);
+  margin: 0 1.5px;
+  transition: height 0.15s cubic-bezier(.4,0,.2,1);
+  min-height: 6px;
+  max-height: 32px;
+}
+.nova-avatar-voicebars:not(.speaking) .nova-avatar-voicebar {
+  transition: height 1.2s cubic-bezier(.4,0,.2,1);
+}
+
+.nova-avatar-status {
+  font-family: var(--font-mono, 'Share Tech Mono', monospace);
+  font-size: 9px;
+  letter-spacing: 0.15em;
+  margin-top: 2px;
+  margin-bottom: 2px;
+  color: var(--muted, #3a4a5a);
+  text-align: center;
+  pointer-events: none;
+  user-select: none;
+}
+
+.nova-overlay__main {
+  position: absolute;
+  top: 48px;
+  left: 0;
+  right: 0;
+  bottom: 68px;
+  z-index: 12;
+  overflow: auto;
+  padding: 0 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}

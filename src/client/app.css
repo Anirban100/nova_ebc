@@ -1,0 +1,140 @@
+:root {
+  --black: #050508;
+  --dark: #08090f;
+  --panel: #0a0c14;
+  --border: #0e1628;
+  --cyan: #00e5ff;
+  --cyan-dim: #00a8bb;
+  --gold: #f5a623;
+  --red: #ff3355;
+  --green: #00ff88;
+  --text: #c8d8e8;
+  --muted: #3a4a5a;
+  --font-mono: 'Share Tech Mono', monospace;
+}
+
+body {
+  background: var(--black);
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--font-mono), monospace;
+  color: var(--text);
+  cursor: none;
+}
+
+/* Scanline overlay */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 2px,
+    rgba(0,0,0,0.08) 2px,
+    rgba(0,0,0,0.08) 4px
+  );
+}
+
+/* Floating Action Button (FAB) */
+.nova-fab {
+  position: fixed;
+  right: 28px;
+  bottom: 28px;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: rgba(0,229,255,0.08);
+  border: 1px solid rgba(0,229,255,0.35);
+  box-shadow: 0 0 20px rgba(0,229,255,0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1100;
+  cursor: pointer;
+  transition: transform 0.15s cubic-bezier(.4,0,.2,1), box-shadow 0.15s cubic-bezier(.4,0,.2,1);
+}
+.nova-fab:hover {
+  transform: scale(1.08);
+  box-shadow: 0 0 32px 4px rgba(0,229,255,0.30);
+}
+
+.nova-fab-inner {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 1px solid var(--cyan);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: nova-rotate 4s linear infinite;
+}
+@keyframes nova-rotate {
+  100% { transform: rotate(360deg); }
+}
+
+.nova-fab-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--cyan) 60%, transparent 100%);
+  box-shadow: 0 0 8px 2px var(--cyan);
+  opacity: 0.4;
+  animation: nova-dot-pulse 2s infinite alternate;
+}
+@keyframes nova-dot-pulse {
+  0% { opacity: 0.4; box-shadow: 0 0 8px 2px var(--cyan); }
+  100% { opacity: 1; box-shadow: 0 0 16px 4px var(--cyan); }
+}
+
+.nova-fab-tooltip {
+  position: absolute;
+  right: 62px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  color: var(--cyan-dim);
+  font-family: var(--font-mono), monospace;
+  font-size: 9px;
+  letter-spacing: 0.04em;
+  padding: 0 8px;
+  border-radius: 4px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s cubic-bezier(.4,0,.2,1);
+  white-space: nowrap;
+  user-select: none;
+}
+.nova-fab:hover .nova-fab-tooltip {
+  opacity: 1;
+}
+
+/* Custom Cursor */
+.cursor {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 20px;
+  height: 20px;
+  border: 1px solid var(--cyan);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 2000;
+  transform: translate(-50%, -50%);
+  transition: border-color 0.2s;
+  background: none;
+}
+.cursor-dot {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 4px;
+  height: 4px;
+  background: var(--cyan);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 2001;
+  transform: translate(-50%, -50%);
+}
